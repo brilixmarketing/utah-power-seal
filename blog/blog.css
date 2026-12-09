@@ -114,7 +114,7 @@ nav.main a:hover,nav.main a[aria-current]{background:var(--paper)}
 .prose ul,.prose ol{padding-left:1.25em;margin:0 0 1.2em}
 .prose li{margin-bottom:.45em}
 .prose strong{color:var(--black)}
-.prose img{border-radius:18px;margin:1.4em 0}
+.prose img{border-radius:18px;margin:1.4em 0;height:auto;max-width:100%}
 .prose blockquote{margin:1.6em 0;padding:18px 24px;border-left:4px solid var(--blue);background:var(--paper);border-radius:0 14px 14px 0}
 .prose blockquote p{margin:0}
 .prose .tip{background:var(--paper);border-radius:18px;padding:22px 24px;margin:1.6em 0}

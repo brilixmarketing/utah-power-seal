@@ -172,7 +172,7 @@ const socialHtml = `<div class="social"><span class="social-label">Follow us</sp
   .join("")}</div>`;
 
 // Service and area pages share the same header/footer.
-const PAGES = ["concrete-sealing.html", "power-washing.html", "utah-county.html", "salt-lake-county.html"];
+const PAGES = ["concrete-sealing.html", "driveway-sealing.html", "stamped-concrete-sealing.html", "power-washing.html", "utah-county.html", "salt-lake-county.html"];
 const targets = ["scripts/blog-template.html", ...PAGES, ...(existsSync(blogDir) ? readdirSync(blogDir).filter((f) => f.endsWith(".html")).map((f) => `blog/${f}`) : [])];
 for (const t of targets) {
   if (!existsSync(join(ROOT, t))) continue;
