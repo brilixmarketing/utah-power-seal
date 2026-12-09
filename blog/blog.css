@@ -173,3 +173,14 @@ nav.main a:hover,nav.main a[aria-current]{background:var(--paper)}
 .callbar-text span{color:#9AA6B1;font-size:.88rem}
 .callbar .btn{font-size:1.05rem;padding:14px 28px}
 @media (max-width:640px){.callbar-text{display:none}.callbar .btn{width:100%}}
+
+/* Service and area pages (concrete-sealing, power-washing, utah-county, salt-lake-county) */
+.head-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;border:2px solid var(--black);color:var(--black)}
+.btn-ghost:hover{background:var(--black);color:#fff}
+.city-list{list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;margin:0 0 1.2em}
+.city-list li{background:var(--paper);border-radius:12px;padding:10px 14px;margin:0!important;font-weight:500;color:var(--black)!important;font-size:1rem!important}
+.prose figure{margin:1.6em 0}
+.prose figure img{margin:0;width:100%}
+.prose figcaption{font-size:.9rem;color:#63676A;margin-top:8px}
+@media (max-width:620px){.city-list{grid-template-columns:repeat(2,1fr)}.head-ctas a{flex:1 1 100%}}
