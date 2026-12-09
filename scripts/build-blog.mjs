@@ -33,7 +33,7 @@ const DEFAULT_IMAGE = "/og-image.jpg";
 
 const SOCIAL = {
   instagram: "https://www.instagram.com/utahpowerseal",
-  facebook: "", // paste the Facebook page URL here once it exists
+  facebook: "https://www.facebook.com/profile.php?id=61567359817591",
 };
 
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
