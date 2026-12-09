@@ -8,8 +8,9 @@
 // 2. Writes /blog/posts.json (a machine-readable list of the posts).
 // 3. Builds the blog list as plain HTML: the newest post is featured on
 //    /blog/, then cards, PER_PAGE to a page. Pages 2+ go to /blog/page/<n>/.
-// 4. Copies the header and footer from index.html into every blog page, so
-//    the whole site shares one header and footer.
+// 4. Copies the header and footer from index.html into every blog page and
+//    the service/area pages (PAGES below), so the whole site shares one
+//    header and footer.
 // 5. Fills in the social media links on blog pages (SOCIAL below).
 // 6. Updates the blog section of sitemap.xml.
 //
@@ -170,7 +171,9 @@ const socialHtml = `<div class="social"><span class="social-label">Follow us</sp
   .map((k) => `<a href="${esc(SOCIAL[k])}" target="_blank" rel="noopener">${ICONS[k]}${k === "instagram" ? "Instagram" : "Facebook"}</a>`)
   .join("")}</div>`;
 
-const targets = ["scripts/blog-template.html", ...(existsSync(blogDir) ? readdirSync(blogDir).filter((f) => f.endsWith(".html")).map((f) => `blog/${f}`) : [])];
+// Service and area pages share the same header/footer.
+const PAGES = ["concrete-sealing.html", "driveway-sealing.html", "stamped-concrete-sealing.html", "power-washing.html", "utah-county.html", "salt-lake-county.html"];
+const targets = ["scripts/blog-template.html", ...PAGES, ...(existsSync(blogDir) ? readdirSync(blogDir).filter((f) => f.endsWith(".html")).map((f) => `blog/${f}`) : [])];
 for (const t of targets) {
   if (!existsSync(join(ROOT, t))) continue;
   const html = read(t);
