@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "slug": "salt-lake-county-snow-shoveling-concrete-sealer",
+      "url": "/blog/salt-lake-county-snow-shoveling-concrete-sealer",
+      "title": "Shoveling Snow in Salt Lake County Without Hurting Concrete",
+      "excerpt": "Salt Lake City wants sidewalks cleared within 24 hours. Here's how to shovel your driveway and stamped concrete without scratching the sealer or the slab.",
+      "date": "2026-12-17",
+      "modified": "2026-12-17",
+      "category": "Winter care",
+      "market": "Salt Lake County",
+      "image": "/assets/img/plastic-shovel-stamped-concrete-driveway-snow.jpg",
+      "imageAlt": "A plastic snow shovel clearing light snow off a sealed stamped concrete driveway in front of a Salt Lake County home"
+    },
+    {
       "slug": "new-driveway-first-winter-utah-county",
       "url": "/blog/new-driveway-first-winter-utah-county",
       "title": "New Driveway's First Winter in Utah County: What to Do",
