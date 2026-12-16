@@ -402,6 +402,16 @@ nav.main a:hover{background:var(--paper)}
 @media (max-width:860px){.reel{padding:76px 0}.reel .wrap{column-gap:36px}.reel-video{max-width:280px}}
 @media (max-width:640px){.reel .wrap{grid-template-columns:1fr;grid-template-areas:"head" "video" "list";row-gap:28px}.reel-video{max-width:300px}.reel-list .btn{display:none}.reel ul{margin-bottom:0}}
 
+.clips-wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:84px}
+.clip{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;margin:0;background:var(--paper);border-radius:24px;overflow:hidden}
+.clip video{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--black)}
+.clip figcaption{padding:28px;color:#4D5964}
+.clip h3{margin:0 0 .5em;font-size:1.3rem;color:var(--black)}
+.clip p{margin:0}
+@media (max-width:980px){.clip{grid-template-columns:1fr;align-items:start}.clip figcaption{padding:22px 24px 26px}}
+@media (max-width:640px){.clips{grid-template-columns:1fr;margin-top:48px;gap:16px}.clip figcaption{text-align:center}}
+
 /* Gallery */
 .work{padding:0 0 110px}
 .work-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
@@ -678,6 +688,22 @@ form.qf{background:#fff;border-radius:20px;padding:32px}
         <a class="btn btn-blue" href="tel:+13854489466">Call 385-448-9466</a>
       </div>
     </div>
+    <div class="clips-wrap">
+      <div class="clips">
+        <figure class="clip">
+          <video poster="video/pool-deck-wash-poster.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="Time-lapse of a concrete pool deck being power washed with a wand and a surface cleaner">
+            <source src="video/pool-deck-wash.mp4" type="video/mp4">
+          </video>
+          <figcaption><h3>Pool deck wash</h3><p>A backyard pool deck in time-lapse. Wand first, then the surface cleaner over the whole slab.</p></figcaption>
+        </figure>
+        <figure class="clip">
+          <video poster="video/stamped-wash-poster.webp" width="576" height="720" muted loop playsinline preload="none" aria-label="Surface cleaner washing dark stamped concrete, seen from the operator's view">
+            <source src="video/stamped-wash.mp4" type="video/mp4">
+          </video>
+          <figcaption><h3>Stamped concrete wash</h3><p>The view from behind the surface cleaner. Stamped concrete gets washed before any sealer goes down.</p></figcaption>
+        </figure>
+      </div>
+    </div>
   </section>
 
   <section class="work" id="work">
@@ -952,15 +978,14 @@ form.qf{background:#fff;border-radius:20px;padding:32px}
     a.addEventListener('click', function(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); });
   });
 
-  // Make sure the job video autoplays (muted) on every browser
-  var vid = document.querySelector('.reel-video video');
-  if (vid) {
+  // Job videos: play muted while on screen, pause when scrolled away
+  document.querySelectorAll('.reel-video video, .clip video').forEach(function(vid){
     vid.muted = true; vid.defaultMuted = true; vid.setAttribute('muted','');
-    var tryPlay = function(){ var pr = vid.play(); if (pr && pr.catch) pr.catch(function(){ vid.setAttribute('controls',''); }); };
+    var tryPlay = function(){ var pr = vid.play(); if (pr && pr.catch) pr.catch(function(err){ if (err.name !== 'AbortError') vid.setAttribute('controls',''); }); };
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) tryPlay(); }); }, {threshold:.2}).observe(vid);
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) tryPlay(); else vid.pause(); }); }, {threshold:.2}).observe(vid);
     } else { tryPlay(); }
-  }
+  });
 
   // Before/after slider
   document.querySelectorAll('.ba').forEach(function(ba){
